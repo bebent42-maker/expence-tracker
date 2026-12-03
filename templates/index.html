@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анализатор расходов</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <h1 class="mb-4">Умный анализатор расходов</h1>
+
+  {% for m in get_flashed_messages() %}
+    <div class="alert alert-info">{{ m }}</div>
+  {% endfor %}
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6"><div class="card p-3"><div class="text-muted">Общая сумма расходов</div>
+      <div class="fs-3">{{ "%.0f"|format(total) }} ₸</div></div></div>
+    <div class="col-md-6"><div class="card p-3"><div class="text-muted">Прогноз на следующий месяц</div>
+      <div class="fs-3">{{ forecast }} ₸</div></div></div>
+  </div>
+
+  <div class="card p-3 mb-4">
+    <h5>Добавить трату</h5>
+    <form method="post" class="row g-2">
+      <div class="col-md-3"><input name="amount" class="form-control" placeholder="Сумма"></div>
+      <div class="col-md-3"><select name="category" class="form-select">
+        <option value="">Категория</option>
+        {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+      </select></div>
+      <div class="col-md-2"><input type="date" name="date" value="{{ today }}" class="form-control"></div>
+      <div class="col-md-3"><input name="comment" class="form-control" placeholder="Комментарий"></div>
+      <div class="col-md-1"><button class="btn btn-primary w-100">OK</button></div>
+    </form>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-5"><div class="card p-3"><h5>По категориям</h5>
+      <table class="table table-sm mb-0">
+        {% for r in by_cat %}<tr><td>{{ r.category }}</td><td class="text-end">{{ "%.0f"|format(r.s) }} ₸</td></tr>{% endfor %}
+      </table></div></div>
+    <div class="col-md-7"><div class="card p-3"><h5>Последние записи</h5>
+      <table class="table table-sm mb-0">
+        <tr><th>Дата</th><th>Категория</th><th>Сумма</th><th>Комментарий</th></tr>
+        {% for r in rows %}<tr><td>{{ r.date }}</td><td>{{ r.category }}</td>
+          <td>{{ "%.0f"|format(r.amount) }}</td><td>{{ r.comment }}</td></tr>{% endfor %}
+      </table></div></div>
+  </div>
+</div>
+</body>
+</html>
